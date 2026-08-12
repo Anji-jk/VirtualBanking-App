@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# environment files (never commit real secrets)
+.env
+
+
+# build output
+dist/
+build/
+
+# logs
+*.log
+
+# OS/editor junk
+.DS_Store
+.vscode/
