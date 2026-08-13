@@ -1,0 +1,157 @@
+.footer {
+    position: relative;
+    margin-top: 40px;
+    padding: 78px 0 34px;
+    color: #d9d2f5;
+    background: radial-gradient(
+        1100px 480px at 12% -10%,
+        rgba(124, 58, 237, 0.42),
+        transparent 60%
+      ),
+      linear-gradient(160deg, #241146 0%, #180a33 100%);
+    overflow: hidden;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+    gap: 48px;
+  }
+  
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  
+  .logoMark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  }
+  
+  .logoText {
+    font-family: "Sora", sans-serif;
+    font-weight: 800;
+    font-size: 1.32rem;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  
+  .logoAccent {
+    color: #c4b5fd;
+  }
+  
+  .brandText {
+    color: #b7addb !important;
+    font-size: 0.96rem !important;
+    line-height: 1.75 !important;
+    max-width: 380px;
+  }
+  
+  .socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  
+  .social {
+    color: #d9d2f5 !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease !important;
+  }
+  
+  .social:hover {
+    transform: translateY(-3px);
+    background: #7c3aed !important;
+    color: #fff !important;
+  }
+  
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  
+  .colTitle {
+    font-family: "Sora", sans-serif !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+    font-size: 1.02rem !important;
+    margin-bottom: 6px !important;
+  }
+  
+  .link {
+    color: #b7addb !important;
+    font-size: 0.95rem;
+    width: fit-content;
+    transition: color 0.22s ease, transform 0.22s ease !important;
+  }
+  
+  .link:hover {
+    color: #fff !important;
+    transform: translateX(3px);
+  }
+  
+  .contactRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #b7addb;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  
+  .contactIcon {
+    color: #c4b5fd;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  
+  .bottom {
+    margin-top: 54px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  
+  .copy {
+    color: #9a8fca !important;
+    font-size: 0.9rem !important;
+  }
+  
+  .legal {
+    display: flex;
+    gap: 24px;
+  }
+  
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .brandCol {
+      grid-column: 1 / -1;
+    }
+  }
+  
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  

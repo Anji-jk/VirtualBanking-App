@@ -1,0 +1,105 @@
+.section {
+    padding: 110px 0;
+    background: #faf8ff;
+  }
+  
+  .head {
+    max-width: 640px;
+    margin: 0 auto 56px;
+    text-align: center;
+  }
+  
+  .kicker {
+    color: #7c3aed !important;
+    display: block;
+    margin-bottom: 14px;
+  }
+  
+  .title {
+    font-size: clamp(2rem, 3.4vw, 2.9rem) !important;
+    color: #1b123a;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  
+  .card {
+    position: relative;
+    padding: 34px 30px;
+    border-radius: 26px;
+    background: #ffffff;
+    border: 1px solid rgba(91, 33, 182, 0.08);
+    box-shadow: 0 24px 54px -36px rgba(45, 20, 90, 0.4);
+    overflow: hidden;
+    transition: transform 0.32s ease, box-shadow 0.32s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 40px 70px -36px rgba(76, 29, 149, 0.5);
+  }
+  
+  .quoteIcon {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    font-size: 3.4rem !important;
+    color: rgba(139, 92, 246, 0.14);
+  }
+  
+  .stars {
+    display: flex;
+    gap: 3px;
+    color: #8b5cf6;
+    margin-bottom: 16px;
+  }
+  
+  .quote {
+    color: #3b3363 !important;
+    font-size: 1.02rem !important;
+    line-height: 1.72 !important;
+    margin-bottom: 26px !important;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .person {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .avatar {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
+    font-family: "Sora", sans-serif !important;
+    font-weight: 700 !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+  
+  .name {
+    font-family: "Sora", sans-serif !important;
+    font-weight: 700 !important;
+    color: #1b123a !important;
+    font-size: 1rem !important;
+  }
+  
+  .role {
+    color: #6b6392 !important;
+    font-size: 0.86rem !important;
+  }
+  
+  @media (max-width: 900px) {
+    .section {
+      padding: 76px 0;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+  }
+  

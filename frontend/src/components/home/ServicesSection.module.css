@@ -1,0 +1,119 @@
+.section {
+    padding: 110px 0;
+    position: relative;
+  }
+  
+  .head {
+    max-width: 680px;
+    margin: 0 auto 60px;
+    text-align: center;
+  }
+  
+  .kicker {
+    color: #7c3aed !important;
+    display: block;
+    margin-bottom: 14px;
+  }
+  
+  .title {
+    font-size: clamp(2rem, 3.6vw, 3rem) !important;
+    color: #1b123a;
+    margin-bottom: 18px !important;
+  }
+  
+  .lead {
+    color: #6b6392 !important;
+    font-size: 1.08rem !important;
+    line-height: 1.7 !important;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  
+  .card {
+    position: relative;
+    height: 100%;
+    padding: 30px 26px;
+    border-radius: 24px;
+    background: #ffffff;
+    border: 1px solid rgba(91, 33, 182, 0.08);
+    box-shadow: 0 22px 50px -34px rgba(45, 20, 90, 0.35);
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(124, 58, 237, 0.35);
+    box-shadow: 0 34px 60px -30px rgba(76, 29, 149, 0.5);
+  }
+  
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    color: #6d28d9;
+    background: linear-gradient(135deg, #ede7ff, #e2d7ff);
+    margin-bottom: 20px;
+    transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease;
+  }
+  
+  .icon svg {
+    font-size: 1.6rem;
+  }
+  
+  .card:hover .icon {
+    transform: rotate(-6deg) scale(1.05);
+    color: #fff;
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  }
+  
+  .cardTitle {
+    color: #1b123a;
+    margin-bottom: 10px !important;
+    font-size: 1.12rem !important;
+  }
+  
+  .cardDesc {
+    color: #6b6392 !important;
+    font-size: 0.94rem !important;
+    line-height: 1.62 !important;
+  }
+  
+  .corner {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196, 181, 253, 0.5), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  
+  .card:hover .corner {
+    opacity: 1;
+  }
+  
+  @media (max-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 560px) {
+    .section {
+      padding: 76px 0;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  

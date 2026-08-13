@@ -12,6 +12,9 @@ build/
 # logs
 *.log
 
+# uploads
+uploads/
+
 # OS/editor junk
 .DS_Store
 .vscode/
