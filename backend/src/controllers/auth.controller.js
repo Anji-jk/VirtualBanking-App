@@ -5,7 +5,6 @@ import AppError from '../utils/appError.util.js';
 
 
 export const register = async (req, res, next) => {
-    console.log('3. Controller reached');
     try {
         console.log(req.headers['content-type']);
         console.log(req.body);
@@ -25,6 +24,8 @@ export const register = async (req, res, next) => {
 
 export const loginAsCustomer = async (req, res, next) => {
     try {
+        console.log(req.headers['content-type']);
+        console.log(req.body);
         if (!req.body) {
             throw new AppError('Credentials can not be empty', 400);
         }
@@ -41,6 +42,8 @@ export const loginAsCustomer = async (req, res, next) => {
 
 export const loginAsManager = async (req, res, next) => {
     try {
+        console.log(req.headers['content-type']);
+        console.log(req.body);
         if (!req.body) {
             throw new AppError('Credentials can not be empty', 400);
         }

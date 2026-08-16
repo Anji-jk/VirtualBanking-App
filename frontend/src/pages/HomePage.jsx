@@ -21,7 +21,7 @@ const HomePage = () => (
     <WhyChooseSection />
     <SecuritySection />
     <TestimonialsSection />
-    <CTASection />
+    {/* <CTASection /> */}
   </Box>
 );
 

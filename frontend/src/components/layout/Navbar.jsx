@@ -39,8 +39,6 @@ const Logo = () => (
 );
 
 const Navbar = () => {
-
-    console.log(styles);
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
     const navigate = useNavigate();

@@ -1,0 +1,42 @@
+.loader {
+    position: relative;
+    width: 70px;
+    height: 70px;
+}
+
+.loaderLarge {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 100%;
+    height: 100%;
+    background-color: #D4ADFC;
+    border-radius: 10px;
+    animation: loading 2s infinite;
+}
+
+.loaderSmall {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 50%;
+    height: 50%;
+    background-color: #5C469C;
+    border-radius: 6px;
+    z-index: 2;
+    animation: loading 2s infinite reverse;
+}
+
+@keyframes loading {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotateY(180deg);
+    }
+
+    100% {
+        transform: rotateX(180deg);
+    }
+}

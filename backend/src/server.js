@@ -6,7 +6,7 @@ dotenv.config();
 try {
     await db.sequelize.authenticate();
     console.log('MySql connected successfully');
-    await db.sequelize.sync({force:true}); // only for development, for production, use sequelize:migration
+    await db.sequelize.sync(); // only for development, for production, use sequelize:migration
     console.log("Tables are synced")
 }
 catch (err) {

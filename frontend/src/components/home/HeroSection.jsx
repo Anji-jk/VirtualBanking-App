@@ -12,9 +12,6 @@ import styles from "./HeroSection.module.css";
 
 import cardsStack from '@/assets/cards-stack.jpeg';
 
-// const HERO_IMG =
-//   "https://static.prod-images.emergentagent.com/jobs/455dadc2-5ae1-4ae4-9692-7650f9673052/images/bea64e036ae2a2ab4a801a82a1c5546d8c4e4c1625f9ed695480e1c01864dd45.jpeg";
-
 const headline = [
   "Banking, reimagined",
   "for the fully",

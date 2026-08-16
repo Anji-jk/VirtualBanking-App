@@ -4,7 +4,8 @@ import { validate } from '../middleware/validate.middleware.js';
 
 import {
   registerSchema,
-  customerLoginSchema
+  customerLoginSchema,
+  managerLoginSchema
 } from '../validators/auth.validator.js';
 
 const router = Router();
@@ -24,9 +25,15 @@ router.post(
 );
 
 router.post(
-  '/login',
+  '/customer/login',
   validate(customerLoginSchema),
   authController.loginAsCustomer
+);
+
+router.post(
+  '/manager/login',
+  validate(managerLoginSchema),
+  authController.loginAsManager
 );
 
 

@@ -4,6 +4,7 @@ import AppError from '../utils/appError.util.js';
 import { comparePassword } from '../utils/password.util.js';
 import { application } from 'express';
 import { signAccessToken } from '../utils/jwt.util.js';
+import {sendRegistrationReceivedEmail} from './mail.service.js'
 
 
 export const registerCustomer = async (registrationData, kycFilePath=null) => {
@@ -43,6 +44,7 @@ export const registerCustomer = async (registrationData, kycFilePath=null) => {
   });
 
   // 3. Notify the customer their request was received.
+  sendRegistrationReceivedEmail(customer.email,customer.firstName);
 
   return {
     customerId: customer.customerId,
@@ -52,9 +54,13 @@ export const registerCustomer = async (registrationData, kycFilePath=null) => {
 };
 
 export const loginCustomer = async (loginData) => {
-  const { customerId, password } = loginData;
+  // const { customerId, password } = loginData;
 
-  const customer = db.Customer.findByPk(customerId);
+  // const customer = db.Customer.findByPk(customerId);
+
+  const { email, password } = loginData;
+
+  const customer = db.Customer.findOne({email});
 
   if (!customer || !customer.password || customer.status !== 'active') {
     throw new AppError('Invalid Credentials', 401);
@@ -90,7 +96,7 @@ export const loginCustomer = async (loginData) => {
 
 
 export const loginManager = async(managerData) => {
-  const {username, passrdwo} = managerData;
+  const {username, password} = managerData;
   const adminUserName = process.env.ADMIN_USERNAME;
   const adminPassword = process.env.ADMIN_PASSWORD;
 
