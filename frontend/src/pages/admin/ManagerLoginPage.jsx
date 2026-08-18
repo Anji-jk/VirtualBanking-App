@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 import { Container, Box, Typography, Button, Card, CardContent, Stack, Chip, Divider, Grid, TextField, Link } from '@mui/material'
 
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
@@ -7,8 +8,12 @@ import HttpsOutlinedIcon from '@mui/icons-material/HttpsOutlined';
 import PanoramaFishEyeIcon from '@mui/icons-material/PanoramaFishEye';
 import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
 import { validateField,validateForm } from '@/utils/RegistrationFormValidation';
+
 import { loginManager } from '@/api/manager.api';
+import { useAuth } from '@/hooks/useAuth';
+
 import LoadingScreen from '@/components/common/LoadingScreen';
+
 
 const LOGIN_FORM = {
     username: '',
@@ -20,6 +25,8 @@ const ManagerLoginPage = () => {
     const [loginForm,setLoginForm] = useState(LOGIN_FORM);
     const [errors, setErrors] = useState({});
     const [loading,setIsLoading] = useState(false);
+    const {login}= useAuth();
+    const navigate = useNavigate();
 
     const handleChange = (event) =>{
         const {name, value} = event.target;
@@ -53,6 +60,14 @@ const ManagerLoginPage = () => {
 
             const res = await loginManager(loginForm);
             console.log(res.data);
+            login({
+                name: res.data.user.username,
+                role: res.data.user.role, // e.g. 'Branch Manager'
+                userType: 'manager',
+            });
+
+            navigate('/manager');
+
             setLoginForm(LOGIN_FORM);
             setErrors({});
         }

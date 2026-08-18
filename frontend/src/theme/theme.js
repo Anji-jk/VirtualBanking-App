@@ -26,6 +26,18 @@ const palette = {
     primary: "#1B123A",
     secondary: "#6B6392",
   },
+  success: {
+    lighter: "#F0FDF4",
+    light: "#BBF7D0",
+    main: "#22C55E",
+    dark: "#15803D",
+  },
+  error: {
+    lighter: "#FEF2F2",
+    light: "#FECACA",
+    main: "#EF4444",
+    dark: "#B91C1C",
+  },
   divider: "rgba(91, 33, 182, 0.12)",
 };
 

@@ -1,6 +1,7 @@
 import { Sequelize } from 'sequelize';
 import { sequelizeOptions, dbCredentials } from '../config/db.config.js';
 
+import { initCustomerIdSequence } from './customer_id_sequence.model.js';
 import { initCustomer } from './customer.model.js';
 import { initAccount } from './account.model.js';
 import { initSavingsAccount } from './savingsAccount.model.js';
@@ -18,6 +19,7 @@ const sequelize = new Sequelize(
 );
 
 const models = {
+  CustomerIdSequence: initCustomerIdSequence(sequelize),
   Customer: initCustomer(sequelize),
   Account: initAccount(sequelize),
   SavingsAccount: initSavingsAccount(sequelize),

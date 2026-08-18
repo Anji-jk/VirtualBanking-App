@@ -23,14 +23,14 @@ export const sendRegistrationReceivedEmail = async (toEmail, firstName) => {
   });
 }
 
-export const sendRegistrationApprovedEmail = async (toEmail, firstName, { customerId, accountNumber, temporaryPassword }) => {
+export const sendRegistrationApprovedEmail = async (toEmail, firstName, { customerCode, accountNumber, temporaryPassword }) => {
   await sendMail({
     to: toEmail,
     subject: 'VTBank — Registration Approved',
     html: `<p>Hi ${firstName},</p>
      <p>Your registration has been approved. Here are your account details:</p>
      <ul>
-       <li><strong>Customer ID:</strong> ${customerId}</li>
+       <li><strong>Customer ID:</strong> ${customerCode}</li>
        <li><strong>Account Number:</strong> ${accountNumber}</li>
        <li><strong>Temporary Password:</strong> ${temporaryPassword}</li>
      </ul>

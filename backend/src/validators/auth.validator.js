@@ -35,8 +35,7 @@ export const registerSchema = Joi.object({
 
 
 export const customerLoginSchema = Joi.object({
-  // customerId: Joi.number().required(),
-  email:Joi.string().email().required(),
+  customerCode:Joi.string().email().required(),
   password: Joi.string().required(),
 });
 

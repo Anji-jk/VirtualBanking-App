@@ -5,6 +5,7 @@ import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import PanoramaFishEyeIcon from '@mui/icons-material/PanoramaFishEye';
 import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
 import MailOutlineOutlinedIcon from '@mui/icons-material/MailOutlineOutlined';
+import LocalPhoneOutlinedIcon from '@mui/icons-material/LocalPhoneOutlined';
 import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import EightteenMpOutlinedIcon from '@mui/icons-material/EightteenMpOutlined';
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
@@ -18,6 +19,7 @@ import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { validateField, validateForm } from '@/utils/RegistrationFormValidation';
 import { register } from '@/api/auth.api';
 import LoadingScreen from '@/components/common/LoadingScreen';
+import Toast from "@/components/common/Toast";
 
 const ACCOUNT_TYPES = [
     { value: 'savings', label: 'Savings Account' },
@@ -88,17 +90,21 @@ const RegisterPage = () => {
         // post form data
 
         try {
-            setLoading(true);
+            setIsLoading(true);
 
             const res = await register(form);
             console.log(res.data);
+            Toast.success("Registration successful.");
 
             setForm(INITIAL_FORM);
             setErrors({});
+
+            // window.location.reload();
         } catch (err) {
             console.error(err.response?.data);
+            Toast.error("Something went wrong.");
         } finally {
-            setLoading(false);
+            setIsLoading(false);
         }
     }
 
@@ -231,7 +237,7 @@ const RegisterPage = () => {
                                             required
                                             placeholder='Enter Phone Number'
                                             {...validateProps('phoneNumber')}
-                                            slotProps={{ input: { startAdornment: <MailOutlineOutlinedIcon sx={{ mr: 1, color: 'primary.main' }} /> } }}
+                                            slotProps={{ input: { startAdornment: <LocalPhoneOutlinedIcon sx={{ mr: 1, color: 'primary.main' }} /> } }}
                                         />
 
                                     </Grid>

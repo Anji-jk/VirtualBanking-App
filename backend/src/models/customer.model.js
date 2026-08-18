@@ -17,6 +17,11 @@ export const initCustomer = (sequelize) => {
         primaryKey: true,
         autoIncrement: true,
       },
+      customerCode:{
+        type: DataTypes.STRING(20),
+        allowNull: true,
+        unique: true,
+      },
       firstName: {
         type: DataTypes.STRING(50),
         allowNull: false,

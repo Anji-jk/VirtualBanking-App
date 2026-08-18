@@ -1,5 +1,7 @@
 import { Router } from 'express';
 import * as authController from '../controllers/auth.controller.js';
+import { authMiddleware }from '../middleware/auth.middleware.js';
+
 import { validate } from '../middleware/validate.middleware.js';
 
 import {
@@ -12,15 +14,7 @@ const router = Router();
 
 router.post(
   '/register',
-  (req, res, next) => {
-    console.log('1. Route reached');
-    next();
-  },
   validate(registerSchema),
-  (req, res, next) => {
-    console.log('2. Validation passed');
-    next();
-  },
   authController.register
 );
 
@@ -35,6 +29,8 @@ router.post(
   validate(managerLoginSchema),
   authController.loginAsManager
 );
+
+router.get('/me', authMiddleware, authController.getCurrentUser);
 
 
 export default router;

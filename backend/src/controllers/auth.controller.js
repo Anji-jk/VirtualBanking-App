@@ -2,12 +2,11 @@ import * as authService from '../services/auth.service.js';
 import { success } from '../utils/apiResponse.util.js';
 import { authCookieName, cookieOptions } from '../config/jwt.config.js';
 import AppError from '../utils/appError.util.js';
+import db from '../models/index.js'
 
 
 export const register = async (req, res, next) => {
     try {
-        console.log(req.headers['content-type']);
-        console.log(req.body);
         if (!req.body) {
             throw new AppError('Missing Registartion Fields', 400)
 
@@ -57,6 +56,47 @@ export const loginAsManager = async (req, res, next) => {
         return next(err);
     }
 };
+
+export const getCurrentUser = async(req, res, next) => {
+    try{
+        const {sub, role} = req.user;
+
+        if (role == 'manager'){
+            return res.status(200).json({
+                success: true,
+                data: {
+                    role: 'manager',
+                    name: process.env.ADMIN_USERNAME || 'Bank Manager',
+
+                },
+            });
+        }
+
+
+        const customer = await db.customer.findByPk(sub);
+        if (!customer || customer.status !== 'Approved') {
+            const error = new Error('Not authenticated');
+            error.statusCode = 401;
+            throw error;
+        }
+ 
+        return res.status(200).json({
+            success: true,
+            data: {
+                role: 'customer',
+                name: customer.first_name,
+                customerId: customer.customer_id,
+                customerCode: customer.customer_code,
+            },
+        });
+
+    }
+    catch(err){
+        next(err);
+
+    }
+};
+
 
 
 export const logout = async (req, res, next) => {

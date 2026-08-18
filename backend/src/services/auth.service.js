@@ -2,12 +2,11 @@ import { Op } from 'sequelize'
 import db from '../models/index.js';
 import AppError from '../utils/appError.util.js';
 import { comparePassword } from '../utils/password.util.js';
-import { application } from 'express';
 import { signAccessToken } from '../utils/jwt.util.js';
-import {sendRegistrationReceivedEmail} from './mail.service.js'
+import { sendRegistrationReceivedEmail } from './mail.service.js'
+import { generateCustomerCode } from '../utils/customerCode.util.js';
 
-
-export const registerCustomer = async (registrationData, kycFilePath=null) => {
+export const registerCustomer = async (registrationData, kycFilePath = null) => {
   // check existing customer with same mail or phone
   const existingCustomer = await db.Customer.findOne({
     where: {
@@ -24,43 +23,60 @@ export const registerCustomer = async (registrationData, kycFilePath=null) => {
 
   }
 
-  const customer = await db.Customer.create({
-    firstName: registrationData.firstName,
-    lastName: registrationData.lastName,
-    email: registrationData.email,
-    phoneNumber: registrationData.phoneNumber,
-    dateOfBirth: registrationData.dateOfBirth,
-    aadhaarId: registrationData.aadhaarId,
-    address: registrationData.address,
-    city: registrationData.city,
-    state: registrationData.state,
-    country: registrationData.country,
-    postalCode: registrationData.postalCode,
-    intendedAccountType: registrationData.intendedAccountType,
-    kycFilePath: kycFilePath,// kycFilePath.replace(/\\/g, '/') || null,
-    password: null,
-    status: 'pending',
-    mustResetPassword: false,
-  });
+  const transaction = await db.sequelize.transaction();
 
-  // 3. Notify the customer their request was received.
-  sendRegistrationReceivedEmail(customer.email,customer.firstName);
+  try {
 
-  return {
-    customerId: customer.customerId,
-    status: customer.status,
-    message: 'Registration submitted. Awaiting manager approval.'
+    const customerCode = await generateCustomerCode(transaction);
+    console.log("customer code",customerCode);
+
+    const customer = await db.Customer.create({
+      firstName: registrationData.firstName,
+      lastName: registrationData.lastName,
+      email: registrationData.email,
+      phoneNumber: registrationData.phoneNumber,
+      dateOfBirth: registrationData.dateOfBirth,
+      aadhaarId: registrationData.aadhaarId,
+      address: registrationData.address,
+      city: registrationData.city,
+      state: registrationData.state,
+      country: registrationData.country,
+      postalCode: registrationData.postalCode,
+      intendedAccountType: registrationData.intendedAccountType,
+      kycFilePath: kycFilePath,// kycFilePath.replace(/\\/g, '/') || null,
+      customerCode: customerCode,
+      password: null,
+      status: 'pending',
+      mustResetPassword: false,
+    },
+      { transaction }
+    );
+
+    await transaction.commit();
+
+    // 3. Notify the customer their request was received.
+    await sendRegistrationReceivedEmail(customer.email, customer.firstName);
+
+    return {
+      customerId: customer.customerId,
+      customerCode: customer.customerCode,
+      status: customer.status,
+      message: 'Registration submitted. Awaiting manager approval.'
+    }
+  }
+  catch (err) {
+    console.error(err);
+    await transaction.rollback();
+    throw new AppError("Registration is not successful", 400);
   }
 };
 
 export const loginCustomer = async (loginData) => {
-  // const { customerId, password } = loginData;
+  const { customerCode, password } = loginData;
 
-  // const customer = db.Customer.findByPk(customerId);
-
-  const { email, password } = loginData;
-
-  const customer = db.Customer.findOne({email});
+  const customer = await db.Customer.findOne({
+    where: { customer_code: customerCode },
+  });
 
   if (!customer || !customer.password || customer.status !== 'active') {
     throw new AppError('Invalid Credentials', 401);
@@ -85,6 +101,7 @@ export const loginCustomer = async (loginData) => {
     token,
     user: {
       customerId: customer.customerId,
+      customerCode:customer.customerCode,
       firstName: customer.firstName,
       lastName: customer.lastName,
       email: customer.email,
@@ -95,12 +112,12 @@ export const loginCustomer = async (loginData) => {
 };
 
 
-export const loginManager = async(managerData) => {
-  const {username, password} = managerData;
+export const loginManager = async (managerData) => {
+  const { username, password } = managerData;
   const adminUserName = process.env.ADMIN_USERNAME;
   const adminPassword = process.env.ADMIN_PASSWORD;
 
-  if(username !== adminUserName || password !== adminPassword){
+  if (username !== adminUserName || password !== adminPassword) {
     throw new AppError('Invalid Credentials', 401)
   }
 
@@ -111,11 +128,11 @@ export const loginManager = async(managerData) => {
 
   return {
     token,
-    user:{
+    user: {
       username,
-      role:'manager'
+      role: 'manager'
     }
   }
-  
+
 }
 
