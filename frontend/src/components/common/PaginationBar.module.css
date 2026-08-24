@@ -1,0 +1,44 @@
+.wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 24px;
+    border-top: 1px solid rgba(91, 33, 182, 0.06);
+    background-color: #ffffff;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    flex-wrap: wrap;
+}
+
+.info {
+    color: #6b6392;
+    font-size: 0.88rem;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.rpp {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.rppLabel {
+    color: #6b6392;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+@media (max-width: 780px) {
+    .wrap {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .rpp {
+        justify-content: flex-end;
+    }
+}

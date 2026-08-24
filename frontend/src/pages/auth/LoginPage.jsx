@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Container, Box, Typography, Button, Card, CardContent, Stack, Chip, Divider, Grid, TextField, Link } from '@mui/material'
-
+import { useNavigate } from 'react-router-dom';
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
 import HttpsOutlinedIcon from '@mui/icons-material/HttpsOutlined';
@@ -9,10 +9,12 @@ import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
 
 import { validateField, validateForm } from '@/utils/RegistrationFormValidation';
 import { loginCustomer } from '@/api/auth.api';
+import { useAuth } from '@/hooks/useAuth';
+
 import LoadingScreen from '@/components/common/LoadingScreen';
 
 const LOGIN_FORM = {
-    email: '',
+    customerCode: '',
     password: ''
 }
 
@@ -21,6 +23,8 @@ const LoginPage = () => {
     const [loginForm, setLoginForm] = useState(LOGIN_FORM);
     const [errors, setErrors] = useState({});
     const [loading, setIsLoading] = useState(false);
+    const { login } = useAuth();
+    const navigate = useNavigate();
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -54,11 +58,21 @@ const LoginPage = () => {
 
             const res = await loginCustomer(loginForm);
             console.log(res.data);
+            login({
+                id: res.data.user.customerId,
+                customerCode: res.data.user.customerCode,
+                name: res.data.user.customerName,
+                role: res.data.user.role,
+                userType: 'customer'
+            });
+            navigate('/customer')
             setLoginForm(LOGIN_FORM);
             setErrors({});
         }
         catch (err) {
-            console.error(err.response?.data);
+            setErrors({
+                form: err.response?.data?.message || "Invalid username or password.",
+            });
         }
         finally {
             setIsLoading(false);
@@ -152,18 +166,18 @@ const LoginPage = () => {
                             <Box component="form" onSubmit={handleSubmit} sx={{ textAlign: 'left' }} >
                                 <Grid container spacing={3} sx={{ mt: 1 }}>
                                     <Grid size={12}>
-                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Email Address </p>
+                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Customer Code* </p>
                                         <TextField
                                             fullWidth
                                             required
-                                            placeholder='Enter your Email Address'
-                                            {...validateProps('email')}
+                                            placeholder='Enter your customer code'
+                                            {...validateProps('customerCode')}
                                             slotProps={{ input: { startAdornment: <AccountCircleOutlinedIcon sx={{ mr: 1, color: 'primary.main' }} /> } }}
                                         />
                                     </Grid>
 
                                     <Grid size={12}>
-                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Password </p>
+                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Password* </p>
                                         <TextField
                                             fullWidth
                                             required

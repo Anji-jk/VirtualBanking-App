@@ -23,7 +23,7 @@ const NAV_ITEMS = [
     { label: 'Registration Queue', path: '/manager/registration-queue', icon: <HowToRegOutlinedIcon /> },
     { label: 'Account & Loan Queue', path: '/manager/account-loan-queue', icon: <AccountBalanceOutlinedIcon /> },
     { label: 'Closure Queue', path: '/manager/closure-queue', icon: <FolderOffOutlinedIcon /> },
-    { label: 'Customer Oversight', path: '/manager/customers', icon: <GroupsOutlinedIcon /> },
+    { label: 'Customer Management', path: '/manager/customers', icon: <GroupsOutlinedIcon /> },
     { label: 'Reports', path: '/manager/reports', icon: <AssessmentOutlinedIcon /> },
     // Audit Logs deliberately omitted — no viewer built in this phase (Section 5.6)
     { label: 'Settings', path: '/manager/settings', icon: <SettingsOutlinedIcon /> },

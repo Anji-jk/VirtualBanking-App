@@ -10,7 +10,7 @@ import NoAccountsIcon from '@mui/icons-material/NoAccounts';
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 
 
-import { useApprovalQueue } from '@/hooks/useApprovalQueue';
+import { useApprovalQueue } from '@/hooks/admin/useApprovalQueue';
 
 
 // Placeholder — Steps 3–8 (StatCards, ApprovalQueueTable, etc.) will
@@ -19,8 +19,6 @@ import { useApprovalQueue } from '@/hooks/useApprovalQueue';
 
 const ManagerDashboardPage = () => {
     const approvalQueue = useApprovalQueue();
-
-
 
 
     const stats = [
@@ -72,7 +70,12 @@ const ManagerDashboardPage = () => {
                     </div>
                 ) :
                     (
-                        <ApprovalQueueTable tabs={approvalQueue.tabs} isLoading={approvalQueue.isLoading} />
+                        <ApprovalQueueTable 
+                        tabs={approvalQueue.tabs} 
+                        isLoading={approvalQueue.isLoading} 
+                        onApprove ={approvalQueue.handleApprove} 
+                        onReject={approvalQueue.handleReject}
+                        onViewAll={approvalQueue.handleViewAll} />
                     )}
             </Box>
 

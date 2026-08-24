@@ -6,7 +6,9 @@ export const validate = (schema, property = 'body') => {
     });
 
     if (error) {
+      console.error(error)
       return next(error);
+
     }
 
     req[property] = value;

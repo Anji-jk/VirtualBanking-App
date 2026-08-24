@@ -1,0 +1,56 @@
+.page {
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.header {
+    margin-bottom: 24px;
+}
+
+.title {
+    font-family: "Sora", sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: #1b123a;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px 0;
+    line-height: 1.1;
+}
+
+.subtitle {
+    color: #6b6392;
+    font-size: 0.98rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+.tableWrap {
+    background-color: #ffffff;
+    border: 1px solid rgba(91, 33, 182, 0.08);
+    border-radius: 22px;
+    box-shadow: 0 22px 50px -34px rgba(45, 20, 90, 0.28);
+    overflow: hidden;
+}
+
+.tableWrap>*:first-child+* {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.tableHeader {
+    padding: 20px 24px 12px;
+}
+
+.tableHeaderText {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1b123a;
+}
+
+@media (max-width: 900px) {
+    .title {
+        font-size: 1.7rem;
+    }
+}

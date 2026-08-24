@@ -1,0 +1,55 @@
+.card {
+    height: 100%;
+    border-radius: 18px !important;
+    transition: box-shadow 0.3s ease, transform 0.3s ease !important;
+    cursor: pointer;
+}
+
+.card:hover {
+    box-shadow: 0 20px 40px -22px rgba(45, 20, 90, 0.28) !important;
+}
+
+.content {
+    padding: 18px 18px !important;
+}
+
+.iconWrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.iconWrap svg {
+    font-size: 26px;
+}
+
+.textWrap {
+    min-width: 0;
+}
+
+.title {
+    font-size: 0.8rem !important;
+    color: #6b6392 !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+}
+
+.value {
+    font-family: "Sora", sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 1.35rem !important;
+    color: #1b123a !important;
+    line-height: 1.2 !important;
+    margin-top: 2px !important;
+}
+
+.action {
+    font-size: 0.75rem !important;
+    color: #5b21b6 !important;
+    font-weight: 600 !important;
+    margin-top: 3px !important;
+}

@@ -5,21 +5,20 @@ export default class SavingsTransaction extends Model {
     SavingsTransaction.belongsTo(models.SavingsAccount, { foreignKey: 'accountNumber' });
   }
 }
-
 export const initSavingsTransaction = (sequelize) => {
   SavingsTransaction.init(
     {
       transactionId: {
-        type: DataTypes.INTEGER,
-        autoIncrement: true,
+        type: DataTypes.STRING(20),
         primaryKey: true,
+        allowNull: false,
       },
       accountNumber: {
         type: DataTypes.STRING(16),
         allowNull: false,
       },
       transactionType: {
-        type: DataTypes.ENUM('deposit', 'withdrawal'),
+        type: DataTypes.ENUM('deposit', 'withdrawal', 'debit', 'credit'),
         allowNull: false,
       },
       amount: {
@@ -33,7 +32,11 @@ export const initSavingsTransaction = (sequelize) => {
       referenceNumber: {
         type: DataTypes.STRING(50),
         allowNull: false,
-        unique: true,
+      },
+      channel: {
+        type: DataTypes.ENUM('UPI', 'IMPS', 'NEFT', 'RTGS', 'ATM', 'BRANCH'),
+        allowNull: false,
+        defaultValue: 'UPI',
       },
       description: {
         type: DataTypes.STRING(255),
@@ -50,8 +53,8 @@ export const initSavingsTransaction = (sequelize) => {
       tableName: 'Savings_Transactions',
       freezeTableName: true,
       underscored: true,
-      timestamps: true,
-      updatedAt: false,
+      timestamps: true,   // Automatically creates and handles created_at
+      updatedAt: false,    // Disables updated_at for immutable audit trail
     }
   );
 

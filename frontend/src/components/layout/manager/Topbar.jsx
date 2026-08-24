@@ -25,8 +25,6 @@ const Topbar = ({ managerName, managerRole, notificationCount = 0, onLogout, onM
             }}
         >
             <Toolbar sx={{ justifyContent: 'space-between' }}>
-                {/* Hamburger — for a future collapsible/mobile Sidebar; not wired to
-                    anything yet since Sidebar is currently variant="permanent" */}
                 <IconButton onClick={onMenuToggle} sx={{ display: { md: 'none' } }}>
                     <MenuOutlinedIcon />
                 </IconButton>

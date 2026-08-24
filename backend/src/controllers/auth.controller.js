@@ -73,20 +73,18 @@ export const getCurrentUser = async(req, res, next) => {
         }
 
 
-        const customer = await db.customer.findByPk(sub);
-        if (!customer || customer.status !== 'Approved') {
-            const error = new Error('Not authenticated');
-            error.statusCode = 401;
-            throw error;
+        const customer = await db.Customer.findByPk(sub);
+        if (!customer || customer.status !== 'active') {
+            throw new AppError("Authetication Required", 401);
         }
  
         return res.status(200).json({
             success: true,
             data: {
                 role: 'customer',
-                name: customer.first_name,
-                customerId: customer.customer_id,
-                customerCode: customer.customer_code,
+                name: customer.firstName,
+                customerId: customer.customerId,
+                customerCode: customer.customerCode,
             },
         });
 

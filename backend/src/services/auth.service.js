@@ -89,7 +89,7 @@ export const loginCustomer = async (loginData) => {
   }
 
   await customer.update({
-    lastLoginAt: new date()
+    lastLoginAt: new Date()
   });
 
   const token = signAccessToken({
@@ -102,9 +102,7 @@ export const loginCustomer = async (loginData) => {
     user: {
       customerId: customer.customerId,
       customerCode:customer.customerCode,
-      firstName: customer.firstName,
-      lastName: customer.lastName,
-      email: customer.email,
+      customerName: `${customer.firstName} ${customer.lastName}` ,
       role: 'customer',
       mustResetPassword: customer.mustResetPassword,
     }

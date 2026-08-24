@@ -1,5 +1,5 @@
 import React, { createContext, useState, useEffect } from 'react'
-import { getCurrentUser, refreshAccessToken } from '@/api/auth.api'
+import { getCurrentUser } from '@/api/auth.api'
 
 export const AuthContext = createContext(null);
 

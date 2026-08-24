@@ -2,6 +2,10 @@ import {Router} from 'express';
 import * as ManagerController from '../controllers/manager.controller.js';
 import { authMiddleware } from '../middleware/auth.middleware.js';
 import { requireRole } from '../middleware/role.middleware.js';
+import { validate } from '../middleware/validate.middleware.js';
+
+import { createAccountSchema } from '../validators/account.validator.js';
+
 
 
 const router = Router();
@@ -13,6 +17,26 @@ router.get(
     ManagerController.getCustomersForAdmin
 );
 
+router.get(
+    '/customers/:customerId',
+    authMiddleware,
+    requireRole("manager"),
+    ManagerController.getCustomerById
+)
+
+router.get(
+    '/customers/:customerId/transactions',
+    authMiddleware,
+    requireRole("manager"),
+    ManagerController.getCustomerTransactionsForAdmin
+);
+
+router.patch(
+    '/customers/:customerId/edit',
+    authMiddleware,
+    requireRole("manager"),
+    ManagerController.editCustomerByAdmin
+)
 router.patch(
     '/customers/:customerId/approve',
     authMiddleware,
@@ -26,5 +50,31 @@ router.patch(
     requireRole('manager'),
     ManagerController.rejectCustomer
 );
+
+
+router.post(
+    '/customers/:customerId/accounts/create',
+    authMiddleware,
+    requireRole('manager'),
+    validate(createAccountSchema),
+    ManagerController.createAccount
+
+)
+
+router.patch(
+    '/customers/:customerId/freeze',
+    authMiddleware,
+    requireRole('manager'),
+    ManagerController.freezeCustomer
+)
+
+router.patch(
+    '/customers/:customerId/activate',
+    authMiddleware,
+    requireRole('manager'),
+    ManagerController.activateCustomer
+)
+
+
 
 export default router;

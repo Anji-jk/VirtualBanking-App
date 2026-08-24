@@ -32,7 +32,7 @@ const maskEmail = (email) => {
     return `${username.slice(0, 2)}XXXXXX@${domain}`;
 };
 
-const ApprovalQueueTable = ({ tabs, isLoading }) => {
+const ApprovalQueueTable = ({ tabs, isLoading, onApprove, onReject, onViewAll }) => {
     const [activeTab, setActiveTab] = useState(0);
     const currentTab = tabs[activeTab];
 
@@ -42,7 +42,7 @@ const ApprovalQueueTable = ({ tabs, isLoading }) => {
                 <Box sx={{ display: 'flex', width: '100%', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Typography variant='h5'> Approval Queues</Typography>
                     <Link component="button"
-                        // onClick={onViewAll}
+                        onClick={() => onViewAll(currentTab.key)}
                         sx={{ fontSize: '0.85rem', fontWeight: 600, color: 'primary.main' }}>
                         View All &gt;
                     </Link>
@@ -173,15 +173,15 @@ const ApprovalQueueTable = ({ tabs, isLoading }) => {
 
                                                 <IconButton
                                                     size="small"
-                                                    // onClick={() => onApprove(row, currentTab.key)}
-                                                    sx={{ color: 'success.main', bgcolor: 'success.lighter', mr: 1 }}
+                                                    onClick={() => onApprove(row, currentTab.key)}
+                                                    sx={{ color: 'success.main', bgcolor: 'success.lighter', mr: 1, border: '1px solid', borderColor: 'success.dark' }}
                                                 >
                                                     <CheckIcon fontSize="small" />
                                                 </IconButton>
                                                 <IconButton
                                                     size="small"
-                                                    // onClick={() => onReject(row, currentTab.key)}
-                                                    sx={{ color: 'error.main', bgcolor: 'error.lighter' }}
+                                                    onClick={() => onReject(row, currentTab.key)}
+                                                    sx={{ color: 'error.main', bgcolor: 'error.lighter', mr: 1, border: '1px solid', borderColor: 'error.dark' }}
                                                 >
                                                     <CloseIcon fontSize="small" />
                                                 </IconButton>

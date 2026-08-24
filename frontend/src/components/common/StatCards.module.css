@@ -1,0 +1,43 @@
+.paper {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 22px;
+    border-radius: 20px !important;
+    background-color: #ffffff !important;
+    border: 1px solid rgba(91, 33, 182, 0.08);
+    box-shadow: 0 22px 50px -34px rgba(45, 20, 90, 0.28) !important;
+    height: 100%;
+    cursor: default;
+}
+
+.iconBox {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contentBox {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.title {
+    font-size: 0.825rem !important;
+    font-weight: 600 !important;
+    color: #6b6392 !important;
+    white-space: nowrap;
+}
+
+.value {
+    font-size: 1.6rem !important;
+    font-weight: 800 !important;
+    color: #1b123a !important;
+    line-height: 1.1 !important;
+}

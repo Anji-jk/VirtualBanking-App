@@ -1,4 +1,5 @@
 import bcrypt from 'bcrypt';
+import generator from "generate-password";
 
 const SALT_ROUNDS = 10;
 
@@ -17,10 +18,15 @@ export const isStrongPassword = (password) => {
 
 
 export const generateRandomPassword = (length = 10) => {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789@$!';
-    let result = '';
-    for (let i = 0; i < length; i++) {
-        result += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    return result;
+    const password = generator.generate({
+        length: 16,
+        numbers: true,
+        symbols: true,
+        uppercase: true,
+        lowercase: true,
+        strict: true, // Ensures at least one of each selected type
+        excludeSimilarCharacters: true, 
+        exclude: "()[]{}<>",
+    });
+    return password;
 };

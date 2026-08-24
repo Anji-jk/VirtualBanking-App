@@ -12,9 +12,7 @@ const ProtectedRoute = ({ role, children }) => {
     }
 
     if (!isAuthenticated) {
-
-        const loginPath = role == 'manager' ? '/manager/login' : '/login'
-        return <Navigate to={loginPath} replace state={{ from: location }} />;
+        return <Navigate to="/" replace state={{ from: location }} />;
 
     }
 

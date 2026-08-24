@@ -22,11 +22,11 @@ const DataQueueTable = ({ title,
     rows,
     onApprove,
     onReject,
-    pagination, }) => {
+     }) => {
 
-    const totalPages = Math.ceil(pagination.totalEntries / pagination.perPage);
-    const startEntry = (pagination.page - 1) * pagination.perPage + 1;
-    const endEntry = Math.min(pagination.page * pagination.perPage, pagination.totalEntries);
+    // const totalPages = Math.ceil(pagination.totalEntries / pagination.perPage);
+    // const startEntry = (pagination.page - 1) * pagination.perPage + 1;
+    // const endEntry = Math.min(pagination.page * pagination.perPage, pagination.totalEntries);
 
     return (
         <Card>
@@ -134,6 +134,7 @@ const DataQueueTable = ({ title,
 
 
                     {/* Pagination footer */}
+                    {/*
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 2, flexWrap: 'wrap', gap: 2 }}>
                         <Typography variant="body2" color="text.secondary">
                             Showing {startEntry} to {endEntry} of {pagination.totalEntries} entries
@@ -188,6 +189,7 @@ const DataQueueTable = ({ title,
                             <Typography variant="body2" color="text.secondary">per page</Typography>
                         </Box>
                     </Box>
+*/}
                 </Box>
             </CardContent>
         </Card >

@@ -7,9 +7,9 @@ import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined
 import HttpsOutlinedIcon from '@mui/icons-material/HttpsOutlined';
 import PanoramaFishEyeIcon from '@mui/icons-material/PanoramaFishEye';
 import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
-import { validateField,validateForm } from '@/utils/RegistrationFormValidation';
+import { validateField, validateForm } from '@/utils/RegistrationFormValidation';
 
-import { loginManager } from '@/api/manager.api';
+import { loginManager } from '@/api/auth.api';
 import { useAuth } from '@/hooks/useAuth';
 
 import LoadingScreen from '@/components/common/LoadingScreen';
@@ -22,17 +22,17 @@ const LOGIN_FORM = {
 
 const ManagerLoginPage = () => {
 
-    const [loginForm,setLoginForm] = useState(LOGIN_FORM);
+    const [loginForm, setLoginForm] = useState(LOGIN_FORM);
     const [errors, setErrors] = useState({});
-    const [loading,setIsLoading] = useState(false);
-    const {login}= useAuth();
+    const [loading, setIsLoading] = useState(false);
+    const { login } = useAuth();
     const navigate = useNavigate();
 
-    const handleChange = (event) =>{
-        const {name, value} = event.target;
-        setLoginForm((prev)=>({
+    const handleChange = (event) => {
+        const { name, value } = event.target;
+        setLoginForm((prev) => ({
             ...prev,
-            [name]:value,
+            [name]: value,
         }));
     };
 
@@ -45,17 +45,17 @@ const ManagerLoginPage = () => {
         }))
     };
 
-    const handleSubmit = async(event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
         const formErrors = validateForm(loginForm);
         setErrors(formErrors);
 
-        if (Object.keys(formErrors).length > 0){
+        if (Object.keys(formErrors).length > 0) {
             return;
         }
 
-        try{
+        try {
             setIsLoading(true);
 
             const res = await loginManager(loginForm);
@@ -71,10 +71,12 @@ const ManagerLoginPage = () => {
             setLoginForm(LOGIN_FORM);
             setErrors({});
         }
-        catch(err){
-            console.error(err.response?.data);
+        catch (err) {
+            setErrors({
+                form: err.response?.data?.message || "Invalid username or password.",
+            });
         }
-        finally{
+        finally {
             setIsLoading(false);
         }
     }

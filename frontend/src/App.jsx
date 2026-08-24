@@ -16,17 +16,31 @@ import ProtectedRoute from "@/routes/ProtectedRoute";
 import ManagerLayout from "@/components/layout/manager/ManagerLayout";
 import ManagerDashboardPage from "@/pages/admin/ManagerDashboard";
 import RegistrationQueue from "@/pages/admin/RegistrationQueue";
+import CustomerManagement from "@/pages/admin/CustomerManagement/CustomerManagement";
+import CustomerInformation from "@/pages/admin/CustomerProfile/CustomerInformation";
+import CustomerAccount from "@/pages/admin/CustomerAccounts/CustomerAccount";
+import AccountTransaction from "./pages/admin/CustomerAccTransaction/AccountTransaction";
+
+
+import CustomerLayout from "@/components/layout/customer/CustomerLayout";
+import CustomerDashboard from "@/pages/customer/CustomerDashboard";
+
+
+
 
 // Lazy-loaded — kept out of the main customer-facing bundle.
 const ManagerLoginPage = lazy(() => import('@/pages/admin/ManagerLoginPage'));
+
+
+
 
 function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <ToastProvider/>
-      <AuthProvider>
-        <BrowserRouter>
+      <ToastProvider />
+      <BrowserRouter>
+        <AuthProvider>
           <Routes>
             <Route element={<PublicLayout />}>
               <Route path="/" element={<HomePage />} />
@@ -46,16 +60,29 @@ function App() {
                   <ManagerLayout />
                 </ProtectedRoute>
               }
-              // element={<ManagerLayout/>}
             >
               <Route index element={<ManagerDashboardPage />} />
-              <Route path="registration-queue" element={<RegistrationQueue/>}/>
+              <Route path="registration-queue" element={<RegistrationQueue />} />
+              <Route path="customers" element={<CustomerManagement />} />
+              <Route path="customers/:customerId" element={<CustomerInformation />} />
+              <Route path="customers/:customerId/accounts" element={<CustomerAccount />}
+              />
+              <Route path="customers/:customerId/accounts/:accountNumber" element={<AccountTransaction />}
+              />
+            </Route>
+
+            <Route path="/customer" element={
+              // <CustomerLayout/>
+              <ProtectedRoute><CustomerLayout /></ProtectedRoute>
+            }>
+              <Route index element={<CustomerDashboard />} />
+
             </Route>
 
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
-        </BrowserRouter>
-      </AuthProvider>
+        </AuthProvider>
+      </BrowserRouter>
     </ThemeProvider>
   );
 }

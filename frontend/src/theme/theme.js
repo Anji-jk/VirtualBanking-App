@@ -46,7 +46,7 @@ const theme = createTheme({
   shape: { borderRadius: 18 },
   spacing: 8,
   typography: {
-    fontFamily: '"Manrope", system-ui, -apple-system, sans-serif',
+    fontFamily: '"Inter", system-ui, -apple-system, sans-serif',
     h1: {
       fontFamily: '"Sora", sans-serif',
       fontWeight: 800,
@@ -69,8 +69,8 @@ const theme = createTheme({
       fontWeight: 700,
       letterSpacing: "-0.01em",
     },
-    h5: { fontFamily: '"Sora", sans-serif', fontWeight: 600 },
-    h6: { fontFamily: '"Sora", sans-serif', fontWeight: 600 },
+    h5: { fontFamily: '"Sora", sans-serif', fontWeight: 600 , fontSize:"1.2rem"},
+    h6: { fontFamily: '"Sora", sans-serif', fontWeight: 600, fontSize:"1.1rem" },
     subtitle1: { fontWeight: 600 },
     button: { fontWeight: 700, textTransform: "none", letterSpacing: "0" },
     body1: { fontWeight: 400, lineHeight: 1.7 },

@@ -5,7 +5,7 @@ const FROM_ADDRESS = process.env.EMAIL_FROM || 'TestBank <no-reply@testbank.loca
 export const sendMail = async ({ to, subject, html }) => {
   try {
     const info = await transporter.sendMail({ from: FROM_ADDRESS, to, subject, html });
-    console.log('email sent successfully',info);
+    console.log('email sent successfully', info);
   }
   catch (err) {
     console.error(`Failed to send email to ${to}:`, err.message);
@@ -39,7 +39,7 @@ export const sendRegistrationApprovedEmail = async (toEmail, firstName, { custom
   });
 }
 
-async function sendRegistrationRejectedEmail(toEmail, firstName, reason) {
+export const sendRegistrationRejectedEmail = async (toEmail, firstName, reason) => {
   await sendMail({
     to: toEmail,
     subject: 'VTBank — Registration Not Approved',
@@ -49,5 +49,20 @@ async function sendRegistrationRejectedEmail(toEmail, firstName, reason) {
      <p>You're welcome to correct the issue and register again.</p>
      <p>— VTBank</p>`
   });
-}
+};
 
+
+export const sendAccountCreatedEmail = async (toEmail, firstName, accountNumber, accountType) => {
+  const formattedType = accountType.charAt(0).toUpperCase() + accountType.slice(1);
+
+  await sendMail({
+    to: toEmail,
+    subject: `VTBank — Your New ${formattedType} Account Has Been Created`,
+    html: `<p>Hi ${firstName},</p>
+     <p>Your new <strong>${formattedType} Account</strong> has been successfully opened and is now active.</p>
+     <p><strong>Account Number:</strong> ${accountNumber}</p>
+     <p>You can now manage your new account and perform transactions through your dashboard.</p>
+     <p>Thank you for banking with us!</p>
+     <p>— VTBank</p>`
+  });
+};

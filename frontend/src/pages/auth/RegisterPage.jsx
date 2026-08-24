@@ -220,7 +220,7 @@ const RegisterPage = () => {
                                     </Grid>
 
                                     <Grid size={12}>
-                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Email Id</p>
+                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Email Id *</p>
                                         <TextField
                                             fullWidth
                                             required
@@ -231,7 +231,7 @@ const RegisterPage = () => {
                                     </Grid>
 
                                     <Grid size={{ xs: 12, sm: 6 }}>
-                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Phone No.</p>
+                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Phone No. *</p>
                                         <TextField
                                             fullWidth
                                             required
@@ -243,7 +243,7 @@ const RegisterPage = () => {
                                     </Grid>
 
                                     <Grid size={{ xs: 12, sm: 6 }}>
-                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Date of Birth</p>
+                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Date of Birth*</p>
                                         <TextField
                                             fullWidth
                                             required
@@ -255,7 +255,7 @@ const RegisterPage = () => {
                                     </Grid>
 
                                     <Grid size={{ xs: 12 }}>
-                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Aadhaar Id</p>
+                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Aadhaar Id*</p>
                                         <TextField
                                             fullWidth
                                             required
@@ -266,7 +266,7 @@ const RegisterPage = () => {
                                     </Grid>
 
                                     <Grid size={{ xs: 12 }}>
-                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Address</p>
+                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Address*</p>
                                         <TextField
                                             fullWidth
                                             required
@@ -278,7 +278,7 @@ const RegisterPage = () => {
                                     </Grid>
 
                                     <Grid size={{ xs: 12, sm: 6 }}>
-                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>City</p>
+                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>City*</p>
                                         <TextField
                                             fullWidth
                                             required
@@ -290,7 +290,7 @@ const RegisterPage = () => {
                                     </Grid>
 
                                     <Grid size={{ xs: 12, sm: 6 }}>
-                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>State</p>
+                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>State*</p>
                                         <TextField
                                             fullWidth
                                             required
@@ -317,7 +317,7 @@ const RegisterPage = () => {
                                     </Grid>
 
                                     <Grid size={{ xs: 12, sm: 6 }}>
-                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Country</p>
+                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Country*</p>
                                         <TextField
                                             fullWidth
                                             required
@@ -332,7 +332,7 @@ const RegisterPage = () => {
                                     </Grid>
 
                                     <Grid size={{ xs: 12, sm: 6 }}>
-                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Postal Code</p>
+                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Postal Code*</p>
                                         <TextField
                                             fullWidth
                                             required
@@ -343,7 +343,7 @@ const RegisterPage = () => {
                                     </Grid>
 
                                     <Grid size={{ xs: 12 }}>
-                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Account Type</p>
+                                        <p style={{ fontWeight: 'bold', margin: '0 0 0 7px' }}>Account Type*</p>
                                         <TextField
                                             fullWidth
                                             required
@@ -360,7 +360,7 @@ const RegisterPage = () => {
                                             }}
                                             {...validateProps('intendedAccountType')}
                                         >
-                                            <MenuItem value="" disabled>Select account type</MenuItem>
+                                            <MenuItem value="" disabled>Select account type*</MenuItem>
                                             {ACCOUNT_TYPES.map((type) => (
                                                 <MenuItem key={type.value} value={type.value}>{type.label}</MenuItem>
                                             ))}

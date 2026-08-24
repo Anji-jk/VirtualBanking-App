@@ -1,12 +1,15 @@
 import React from 'react'
 import { Box, Typography, Chip } from '@mui/material'
-import { useRegistrationQueue } from '@/hooks/useApprovalQueue';
+import { useRegistrationQueue } from '@/hooks/admin/useRegistrationQueue';
 
 import QueueFilters from '@/components/layout/manager/QueueFilters'
 import StatusBadge from '@/components/common/StatusBadge';
+import PaginationBar from '@/components/common/PaginationBar';
 import DataQueueTable from '@/components/layout/manager/DataQueueTable';
 
+
 import LoadingTab from '@/components/common/LoadingTab';
+import LoadingScreen from '@/components/common/LoadingScreen';
 
 const ACCOUNT_TYPE_OPTIONS = [
     { key: 'all', value: 'All', label: 'All Types' },
@@ -54,21 +57,34 @@ const RegistrationQueue = () => {
             ) : queue.loadError ? (
                 <Box>{queue.loadError}</Box>
             ) : (
-                <DataQueueTable
-                    title="Pending Registrations"
-                    totalCount={queue.totalEntries}
-                    rows={queue.rows}
-                    onApprove={queue.handleApprove}
-                    onReject={queue.handleReject}
-                    pagination={{
-                        page: queue.page,
-                        totalEntries: queue.totalEntries,
-                        perPage: queue.perPage,
-                        onPageChange: queue.setPage,
-                        onPerPageChange: queue.setPerPage,
-                    }}
-                />
+                <Box>
+                    <DataQueueTable
+                        title="Pending Registrations"
+                        totalCount={queue.totalEntries}
+                        rows={queue.rows}
+                        onApprove={queue.handleApprove}
+                        onReject={queue.handleReject}
+                        // pagination={{
+                        //     page: queue.page,
+                        //     totalEntries: queue.totalEntries,
+                        //     perPage: queue.perPage,
+                        //     onPageChange: queue.setPage,
+                        //     onPerPageChange: queue.setPerPage,
+                        // }}
+                    />
+
+
+                    <PaginationBar
+                        page={queue.page}
+                        rowsPerPage={queue.perPage}
+                        totalCount={queue.totalEntries}
+                        onPageChange={queue.setPage}
+                        onRowsPerPageChange={queue.setPerPage}
+                    />
+                </Box>
             )}
+
+            <LoadingScreen open={queue.actionLoading} />
         </Box>
     )
 }
