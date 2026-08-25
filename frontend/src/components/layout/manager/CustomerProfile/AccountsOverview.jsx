@@ -11,7 +11,6 @@ import {
     TableContainer,
     TableHead,
     TableRow,
-    Chip,
     IconButton,
     Stack,
     Tooltip,
@@ -26,7 +25,6 @@ import styles from "./AccountsOverview.module.css";
 import CreateAccountModal from "./CreateAccountModal";
 import StatusBadge from "@/components/common/StatusBadge";
 
-// Helper for formatting dynamic balance values as INR
 const formatCurrency = (amount, currency = "INR") => {
     return new Intl.NumberFormat("en-IN", {
         style: "currency",
@@ -35,7 +33,6 @@ const formatCurrency = (amount, currency = "INR") => {
     }).format(parseFloat(amount) || 0);
 };
 
-// Helper for readable date formatting
 const formatDate = (dateString) => {
     if (!dateString) return "N/A";
     return new Date(dateString).toLocaleDateString("en-IN", {
@@ -47,25 +44,19 @@ const formatDate = (dateString) => {
 
 const AccountsOverview = ({ accounts = [], customer, isLoading, onAccountCreated, onRefresh }) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const navigate = useNavigate()
+    const navigate = useNavigate();
 
-
-    // 1. Limit displayed accounts to maximum of 4
     const safeAccounts = Array.isArray(accounts) ? accounts : [];
     const displayedAccounts = safeAccounts.slice(0, 3);
     const hasMoreAccounts = safeAccounts.length > 3;
-
 
     const handleOpenModal = () => setIsModalOpen(true);
     const handleCloseModal = () => setIsModalOpen(false);
 
     const handleCreateAccount = async (payload) => {
-        // Replace this with your actual API call / Redux action
         if (onAccountCreated) {
-            // Call the custom hook trigger
             await onAccountCreated(payload, {
                 onSuccess: () => {
-                    // Refetch profile data to update the accounts table immediately
                     if (onRefresh) onRefresh();
                 }
             });
@@ -76,17 +67,22 @@ const AccountsOverview = ({ accounts = [], customer, isLoading, onAccountCreated
         navigate(`/manager/customers/${customer?.customerId}/accounts`);
     };
 
+    // Route loan accounts to Loan Details, others to Transactions ───
     const handleViewAccount = (account, customer) => {
-        navigate(`/manager/customers/${customer?.customerId}/accounts/${account?.accountNumber}`,
-            {
-                state: {
-                    account,
-                    customer,
-                },
-            }
-        )
+        const accountType = account?.accountType?.toLowerCase();
 
-    }
+        if (accountType === "loan") {
+            // Loan account → show loan requests & details (NOT transactions)
+            navigate(`/manager/customers/${customer?.customerId}/loan-accounts/${account?.accountNumber}`, {
+                state: { account, customer },
+            });
+        } else {
+            // Savings / Current → show transactions (existing flow)
+            navigate(`/manager/customers/${customer?.customerId}/accounts/${account?.accountNumber}`, {
+                state: { account, customer },
+            });
+        }
+    };
 
 
     return (
@@ -102,14 +98,12 @@ const AccountsOverview = ({ accounts = [], customer, isLoading, onAccountCreated
                     </Typography>
 
                     <Stack direction="row" spacing={1.5}>
-
                         <Button
                             variant="text"
                             endIcon={<ArrowForwardRoundedIcon />}
                             onClick={handleViewAll}
                             className={styles.viewAllBtn}
                             data-testid="accounts-view-all-btn"
-                            onClick={handleViewAll}
                         >
                             View All ({safeAccounts.length})
                         </Button>
@@ -142,12 +136,13 @@ const AccountsOverview = ({ accounts = [], customer, isLoading, onAccountCreated
                             {displayedAccounts.map((a) => {
                                 const rawBalance =
                                     a?.SavingsAccount?.currentBalance ??
-                                    a?.LoanAccount?.outstandingBalance ??
+                                    a?.LoanAccount?.remainingBalance ??
                                     a?.currentBalance ??
                                     0;
 
                                 const accNumber = a?.accountNumber || "N/A";
                                 const accType = a?.accountType || "Savings";
+                                const isLoan = accType.toLowerCase() === "loan";
 
                                 return (
                                     <TableRow
@@ -166,6 +161,11 @@ const AccountsOverview = ({ accounts = [], customer, isLoading, onAccountCreated
                                                 <Typography className={styles.balance}>
                                                     {formatCurrency(rawBalance, a?.currency)}
                                                 </Typography>
+                                                {isLoan && (
+                                                    <Typography variant="caption" color="text.secondary" fontSize={11}>
+                                                        (Outstanding)
+                                                    </Typography>
+                                                )}
                                             </Box>
                                         </TableCell>
 
@@ -177,7 +177,7 @@ const AccountsOverview = ({ accounts = [], customer, isLoading, onAccountCreated
 
                                         <TableCell>
                                             <Stack direction="row" spacing={0.5}>
-                                                <Tooltip title="View">
+                                                <Tooltip title={isLoan ? "View Loan Details" : "View Transactions"}>
                                                     <IconButton size="small" className={styles.viewBtn} onClick={() => handleViewAccount(a, customer)}>
                                                         <VisibilityRoundedIcon fontSize="small" />
                                                     </IconButton>
@@ -208,7 +208,6 @@ const AccountsOverview = ({ accounts = [], customer, isLoading, onAccountCreated
                     </Typography>
                 </Box>
 
-                {/* Account Creation Modal */}
                 <CreateAccountModal
                     open={isModalOpen}
                     onClose={handleCloseModal}

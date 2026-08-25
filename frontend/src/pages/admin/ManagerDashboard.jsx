@@ -11,7 +11,7 @@ import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 
 
 import { useApprovalQueue } from '@/hooks/admin/useApprovalQueue';
-
+import { useLoanRequests } from '../../hooks/admin/useLoanRequests';
 
 // Placeholder — Steps 3–8 (StatCards, ApprovalQueueTable, etc.) will
 // replace this content. This exists purely to verify Sidebar + ManagerTopbar

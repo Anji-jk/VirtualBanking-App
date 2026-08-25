@@ -4,6 +4,10 @@ export default class LoanRequest extends Model {
   static associate(models) {
     LoanRequest.belongsTo(models.Customer, { foreignKey: 'customerId' });
     LoanRequest.belongsTo(models.LoanType, { foreignKey: 'loanTypeId' });
+    LoanRequest.belongsTo(models.SavingsAccount, { 
+      foreignKey: 'linkedSavingsAccountNumber',
+      as: 'linkedSavingsAccount' 
+    });
     LoanRequest.hasOne(models.LoanAccount, { foreignKey: 'requestId' });
   }
 }
@@ -27,6 +31,10 @@ export const initLoanRequest = (sequelize) => {
       requestedAmount: {
         type: DataTypes.DECIMAL(15, 2),
         allowNull: false,
+      },
+      linkedSavingsAccountNumber: {
+        type: DataTypes.STRING(16),
+        allowNull: true,
       },
       tenureMonths: {
         type: DataTypes.INTEGER,

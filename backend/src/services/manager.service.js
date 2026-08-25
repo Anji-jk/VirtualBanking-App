@@ -89,10 +89,10 @@ export const approveCustomerRegistration = async (customerId) => {
             },
                 { transaction }
             )
-
             await db.LoanAccount.create({
                 accountNumber: accountNum,
             }, { transaction })
+
 
         }
 
@@ -173,9 +173,14 @@ export const getCustomerProfileById = async (customerId) => {
     const accounts = await db.Account.findAll({
         where: { customerId },
         include: [
-            { model: db.SavingsAccount },
-            // { model: db.LoanAccount } — once that model exists (same
-            // gap flagged everywhere else Loan accounts come up)
+            {
+                model: db.SavingsAccount,
+                required: false,
+            },
+            {
+                model: db.LoanAccount,
+                required: false,
+            },
         ],
     });
 
@@ -371,7 +376,7 @@ export const editCustomer = async (customerId, editData) => {
             throw new AppError("Customer not found", 404);
         }
 
-        console.log("updatedata",editData)
+        console.log("updatedata", editData)
 
         const {
             email,
@@ -438,7 +443,7 @@ export const getCustomerTransactions = async (customerId, {
         where[Op.or] = [
             { referenceNumber: { [Op.like]: `%${search}%` } },
             { transactionId: { [Op.like]: `%${search}%` } },
-            { accountNumber: {[Op.like]: `%${search}%`}}
+            { accountNumber: { [Op.like]: `%${search}%` } }
         ];
     }
 
@@ -458,6 +463,6 @@ export const getCustomerTransactions = async (customerId, {
         offset: (Number(page) - 1) * Number(limit),
     });
 
-    return { transactions:rows, totalCount: count };
+    return { transactions: rows, totalCount: count };
 
 }

@@ -39,6 +39,7 @@ const CustomerInformation = () => {
         saveProfile 
     } = useCustomerProfile(customerId);
 
+
     const { handleFreezeCustomer, handleUnfreezeCustomer } = useCustomerManagement();
     const accountCreate = useCreateAccount();
 

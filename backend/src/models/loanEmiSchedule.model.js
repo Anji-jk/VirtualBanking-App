@@ -26,6 +26,16 @@ export const initLoanEmiSchedule = (sequelize) => {
         type: DataTypes.DATEONLY,
         allowNull: false,
       },
+      principalAmount: {
+        type: DataTypes.DECIMAL(15, 2),
+        allowNull: false,
+        defaultValue: 0.00,
+      },
+      interestAmount: {
+        type: DataTypes.DECIMAL(15, 2),
+        allowNull: false,
+        defaultValue: 0.00,
+      },
       emiAmount: {
         type: DataTypes.DECIMAL(15, 2),
         allowNull: false,
@@ -61,6 +71,5 @@ export const initLoanEmiSchedule = (sequelize) => {
       timestamps: false,
     }
   );
-
   return LoanEmiSchedule;
 };

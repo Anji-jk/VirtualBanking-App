@@ -1,14 +1,20 @@
-import crypto from "crypto";
+import crypto from 'crypto';
 
 export const generateAccountNumber = (customerCode) => {
   const codeStr = String(customerCode);
-  console.log("code",codeStr);
-  const requiredRandomLength = Math.max(1, 16 - codeStr.length);
-  
-  // Generates enough random digits to make the total length exactly 16
-  const min = Math.pow(10, requiredRandomLength - 1);
-  const max = Math.pow(10, requiredRandomLength) - 1;
-  const randomDigits = crypto.randomInt(min, max).toString();
+  const neededDigits = 16 - codeStr.length;
 
-  return `${codeStr}${randomDigits}`.slice(0, 16);
+  // If customerCode is already 16 digits or longer
+  if (neededDigits <= 0) {
+    return codeStr.slice(0, 16);
+  }
+
+  // Generate a random integer from 0 up to (10^neededDigits - 1)
+  const max = Math.pow(10, neededDigits);
+  const randomNum = crypto.randomInt(0, max);
+
+  // Pad with leading zeros to guarantee exact needed length
+  const randomDigits = String(randomNum).padStart(neededDigits, '0');
+
+  return `${codeStr}${randomDigits}`;
 };

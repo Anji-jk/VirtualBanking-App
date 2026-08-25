@@ -14,6 +14,7 @@ import {
   Avatar,
   Typography,
   Box,
+  accordionClasses,
 } from "@mui/material";
 
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
@@ -57,6 +58,8 @@ const AccountsTable = ({
   onViewAccount,
   onViewStatement,
 }) => {
+
+  console.log("all acc",accounts)
   // 1. Local state for pagination controls
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
@@ -64,6 +67,8 @@ const AccountsTable = ({
 
   const safeAccounts = Array.isArray(accounts) ? accounts : [];
   const totalCount = safeAccounts.length;
+
+  console.log("all very accounts",safeAccounts)
 
   // 2. Slice array data to render only active page rows
   const startIndex = (page - 1) * rowsPerPage;
@@ -81,13 +86,19 @@ const AccountsTable = ({
   };
 
   const handleViewAccount = (account, customer) => {
-    // Navigate to the target page, passing account and customer in route state
-    navigate(`/manager/customers/${customer.customerId}/accounts/${account.accountNumber}`, {
-      state: {
-        account,
-        customer,
-      },
-    });
+    const accountType = account?.accountType?.toLowerCase();
+
+    if (accountType === "loan") {
+      // Loan account → show loan requests & details (NOT transactions)
+      navigate(`/manager/customers/${customer?.customerId}/loan-accounts/${account?.accountNumber}`, {
+        state: { account, customer },
+      });
+    } else {
+      // Savings / Current → show transactions (existing flow)
+      navigate(`/manager/customers/${customer?.customerId}/accounts/${account?.accountNumber}`, {
+        state: { account, customer },
+      });
+    }
   };
   return (
     <Box sx={{ borderTop: "1px solid #eaeaea" }}>
@@ -110,9 +121,7 @@ const AccountsTable = ({
               paginatedAccounts.map((a) => {
                 const rawBalance =
                   a?.SavingsAccount?.currentBalance ??
-                  a?.LoanAccount?.outstandingBalance ??
-                  a?.currentBalance ??
-                  a?.balance ??
+                  a?.LoanAccount?.remaining_balance ??
                   0;
 
                 const accNumber = a?.accountNumber || "N/A";

@@ -6,6 +6,8 @@ export default class LoanType extends Model {
   }
 }
 
+
+
 export const initLoanType = (sequelize) => {
   LoanType.init(
     {

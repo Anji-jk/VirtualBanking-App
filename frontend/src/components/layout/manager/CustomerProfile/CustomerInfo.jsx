@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { Paper, Box, Avatar, Typography, Chip, Stack, Grid, TextField, MenuItem, Select, FormControl } from "@mui/material";
+import { useEffect,useState } from "react";
+import { Paper, Box, Avatar, Typography, Chip, Stack, Grid, TextField,IconButton, MenuItem, Select, FormControl,InputAdornment } from "@mui/material";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import CakeOutlinedIcon from "@mui/icons-material/CakeOutlined";
@@ -11,6 +11,8 @@ import ApartmentOutlinedIcon from "@mui/icons-material/ApartmentOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import EventNoteOutlinedIcon from "@mui/icons-material/EventNoteOutlined";
 import LoginOutlinedIcon from "@mui/icons-material/LoginOutlined";
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { motion } from "framer-motion";
 import styles from "./CustomerInfo.module.css";
 import { InfoField } from "./InfoField";
@@ -36,6 +38,25 @@ const formatDateTime = (iso) => {
 };
 
 const CustomerInfo = ({ customer, isEditing, formData, onFormChange }) => {
+
+    const [showAadhaar, setShowAadhaar] = useState(false);
+
+    const toggleAadhaarVisibility = () => {
+        setShowAadhaar((prev) => !prev);
+    };
+
+    // Format the full 12 digits into 4-digit chunks if available
+    const formatFullAadhaar = (id) => {
+        return id.replace(/(\d{4})/g, '$1 ').trim();
+    };
+
+    const getAadhaarDisplayValue = () => {
+        if (!customer?.aadhaarId) return "[Aadhaar Redacted]";
+
+        return showAadhaar
+            ? `${customer.aadhaarId}`
+            : `•••• •••• ${customer.aadhaarId.slice(-4)}`;
+    };
     useEffect(() => {
         if (customer && onFormChange) {
             onFormChange({
@@ -127,11 +148,13 @@ const CustomerInfo = ({ customer, isEditing, formData, onFormChange }) => {
                                 />
                             </Grid>
                             <Grid size={6}>
-                                <InfoField 
-                                    icon={BadgeOutlinedIcon} 
-                                    label="Aadhaar" 
-                                    value={customer?.aadhaarId ? `•••• •••• ${customer.aadhaarId.slice(-4)}` : "[Aadhaar Redacted]"} 
-                                    isEditing={false} 
+                                <InfoField
+                                    icon={BadgeOutlinedIcon}
+                                    label="Aadhaar"
+                                    value={getAadhaarDisplayValue()}
+                                    isEditing={false}
+                                    onClick={toggleAadhaarVisibility}
+                                    
                                 />
                             </Grid>
                             <Grid size={6}>

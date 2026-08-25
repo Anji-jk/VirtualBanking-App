@@ -68,6 +68,7 @@ const CustomerTabContent = ({ activeTab = 1, profileData, transactionsState }) =
           profileData?.accounts,
           currentTabInfo.searchKeys
         );
+
         return <AccountsTable accounts={filteredAccounts} customer={profileData?.customer} />;
       }
       case 2: {

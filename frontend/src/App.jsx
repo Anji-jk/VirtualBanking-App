@@ -16,12 +16,15 @@ import ProtectedRoute from "@/routes/ProtectedRoute";
 import ManagerLayout from "@/components/layout/manager/ManagerLayout";
 import ManagerDashboardPage from "@/pages/admin/ManagerDashboard";
 import RegistrationQueue from "@/pages/admin/RegistrationQueue";
+import LoanRequestQueue from "./pages/admin/LoanRequestQueue";
 import CustomerManagement from "@/pages/admin/CustomerManagement/CustomerManagement";
 import CustomerInformation from "@/pages/admin/CustomerProfile/CustomerInformation";
 import CustomerAccount from "@/pages/admin/CustomerAccounts/CustomerAccount";
 import AccountTransaction from "./pages/admin/CustomerAccTransaction/AccountTransaction";
 
 
+import LoanAccountDetails from "./pages/admin/LoanAccounts/LoanAccountDetails";
+import LoanRequestDetails from "./pages/admin/LoanAccounts/LoanRequestDetails";
 import CustomerLayout from "@/components/layout/customer/CustomerLayout";
 import CustomerDashboard from "@/pages/customer/CustomerDashboard";
 
@@ -63,12 +66,16 @@ function App() {
             >
               <Route index element={<ManagerDashboardPage />} />
               <Route path="registration-queue" element={<RegistrationQueue />} />
+              <Route path="account-loan-queue" element={<LoanRequestQueue />} />
               <Route path="customers" element={<CustomerManagement />} />
               <Route path="customers/:customerId" element={<CustomerInformation />} />
               <Route path="customers/:customerId/accounts" element={<CustomerAccount />}
               />
               <Route path="customers/:customerId/accounts/:accountNumber" element={<AccountTransaction />}
               />
+              <Route path="customers/:customerId/loan-accounts/:accountNumber" element={<LoanAccountDetails />}
+              />
+              <Route path="loan-accounts/:loanAccountId/requests/:requestId" element={<LoanRequestDetails />} />
             </Route>
 
             <Route path="/customer" element={

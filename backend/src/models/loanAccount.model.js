@@ -17,28 +17,28 @@ export const initLoanAccount = (sequelize) => {
       },
       requestId: {
         type: DataTypes.INTEGER,
-        allowNull: false,
+        allowNull: true,
         unique: true,
       },
       totalLoanAmount: {
         type: DataTypes.DECIMAL(15, 2),
-        allowNull: false,
+        allowNull: true,
       },
       interestRate: {
         type: DataTypes.DECIMAL(5, 2),
-        allowNull: false,
+        allowNull: true,
       },
       tenureMonths: {
         type: DataTypes.INTEGER,
-        allowNull: false,
+        allowNull: true,
       },
       emiAmount: {
         type: DataTypes.DECIMAL(15, 2),
-        allowNull: false,
+        allowNull: true,
       },
       remainingBalance: {
         type: DataTypes.DECIMAL(15, 2),
-        allowNull: false,
+        allowNull: true,
       },
       status: {
         type: DataTypes.ENUM('active', 'ongoing', 'suspended'),
@@ -58,6 +58,5 @@ export const initLoanAccount = (sequelize) => {
       timestamps: false,
     }
   );
-
   return LoanAccount;
 };

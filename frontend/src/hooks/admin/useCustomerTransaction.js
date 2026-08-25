@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { getDateRangeParams } from "@/utils/transactionDateFilters";
+import { getDateRangeParams } from "../../utils/transactionDateFilters.js";
 import { fetchCustomerTransactionsApi } from "@/api/manager.api";
 
 

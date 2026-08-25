@@ -1,9 +1,12 @@
-import { Stack,Box,FormControl,MenuItem,Select,Icon,Typography,TextField } from "@mui/material";
+import { Stack, Box, FormControl, MenuItem, Select, Icon, Typography, TextField } from "@mui/material";
 import styles from "./CustomerInfo.module.css";
 
-export const InfoField = ({ icon: Icon, label, name, value, isEditing, onChange, options = [], type = "text" }) => {
+export const InfoField = ({ icon: Icon, label, name, value, isEditing, onChange, onClick, options = [], type = "text" }) => {
     return (
-        <Stack direction="row" spacing={1.5} className={styles.infoRow} sx={{ alignItems:"center"}}>
+        <Stack direction="row" spacing={1.5} onClick={onClick} className={styles.infoRow} sx={{
+            alignItems: "center",
+            cursor: onClick ? "pointer" : "default"
+        }} >
             <Box className={styles.iconWrap}>
                 <Icon fontSize="small" sx={{ color: "#6b21a8" }} />
             </Box>
