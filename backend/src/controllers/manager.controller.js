@@ -3,20 +3,53 @@ import AppError from "../utils/appError.util.js";
 import * as managerService from '../services/manager.service.js'
 import { generateStatementPDF } from '../utils/pdfStatement.util.js';
 
+// export const getCustomersForAdmin = async (req, res, next) => {
+//     try {
+//         if (!req.query) {
+//             throw new AppError("Can't find any registarions", 400);
+//         }
+
+//         const result = await managerService.getCustomers(req.query);
+//         return success(res, result, 'Fetched customers successfully')
+
+//     }
+//     catch (err) {
+//         return next(err);
+//     }
+// }
+
 export const getCustomersForAdmin = async (req, res, next) => {
     try {
-        if (!req.query) {
-            throw new AppError("Can't find any registarions", 400);
+        const { page = 1, limit = 10, search, status,accountType, startDate, endDate } = req.query;
+
+        const parsedPage = parseInt(page, 10);
+        const parsedLimit = parseInt(limit, 10);
+
+        if (
+            Number.isNaN(parsedPage) || 
+            Number.isNaN(parsedLimit) || 
+            parsedPage < 1 || 
+            parsedLimit < 1 || 
+            parsedLimit > 100
+        ) {
+            throw new AppError('Invalid pagination parameters', 400);
         }
 
-        const result = await managerService.getCustomers(req.query);
-        return success(res, result, 'Fetched customers successfully')
+        const result = await managerService.getCustomers({
+            page: parsedPage,
+            limit: parsedLimit,
+            search,
+            status,
+            startDate,
+            endDate,
+        });
 
-    }
-    catch (err) {
+        return success(res, result, 'Fetched customers successfully');
+    } catch (err) {
         return next(err);
     }
-}
+};
+
 
 export const getCustomerTransactionsForAdmin = async (req, res, next) => {
     try {

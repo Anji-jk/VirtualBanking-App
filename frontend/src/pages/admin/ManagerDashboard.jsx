@@ -20,6 +20,7 @@ import { useLoanRequests } from '../../hooks/admin/useLoanRequests';
 const ManagerDashboardPage = () => {
     const approvalQueue = useApprovalQueue();
 
+    
 
     const stats = [
         {

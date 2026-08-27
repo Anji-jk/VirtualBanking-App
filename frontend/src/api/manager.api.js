@@ -1,9 +1,9 @@
 import axiosClient from "./axiosClient";
 
 
-export const getCustomers = async (status) => {
+export const getCustomers = async (params) => {
     const res = await axiosClient.get('/admin/customers', {
-        params: { status },
+        params,
     });
     
     return res.data;

@@ -6,24 +6,242 @@ import { generateAccountNumber } from '../utils/AccountNumber.util.js';
 import { sendRegistrationApprovedEmail, sendAccountCreatedEmail, sendRegistrationRejectedEmail } from './mail.service.js';
 import { getCustomerProfile } from './customer.service.js';
 
-export const getCustomers = async (query) => {
-    const rawStatus = query.status || query["status[]"];
 
-    // 2. Dynamically build the where clause
-    const whereClause = {};
+// export const getCustomers = async ({
+//     page,
+//     limit,
+//     search,
+//     status,
+//     accountType,
+//     startDate,
+//     endDate,
+// }) => {
+//     const where = {};
 
-    if (rawStatus) {
-        if (Array.isArray(rawStatus)) {
-            // Converts array to SQL "status IN ('Active', 'Inactive')"
-            whereClause.status = { [Op.in]: rawStatus };
-        } else {
-            // Single status string
-            whereClause.status = rawStatus;
-        }
+//     if (status) {
+//         where.status = Array.isArray(status) ? { [Op.in]: status } : status;
+//     }
+
+//     if (accountType) {
+//         where.intendedAccountType = accountType; // 'savings' | 'loan'
+//     }
+
+//     if (search) {
+//         const searchTrimmed = search.trim();
+//         where[Op.or] = [
+//             { firstName: { [Op.like]: `%${searchTrimmed}%` } },
+//             { lastName: { [Op.like]: `%${searchTrimmed}%` } },
+//             { email: { [Op.like]: `%${searchTrimmed}%` } },
+//             { phoneNumber: { [Op.like]: `%${searchTrimmed}%` } },
+//             { customerCode: { [Op.like]: `%${searchTrimmed}%` } },
+//         ];
+//     }
+
+//     if (startDate || endDate) {
+//         where.createdAt = {};
+//         if (startDate) where.createdAt[Op.gte] = new Date(startDate);
+//         if (endDate) where.createdAt[Op.lte] = new Date(endDate);
+//     }
+
+//     const parsedPage = Math.max(1, parseInt(page, 10) || 1);
+//     const parsedLimit = Math.max(1, parseInt(limit, 10) || 10);
+//     const offset = (parsedPage - 1) * parsedLimit;
+
+//     const { rows, count } = await db.Customer.findAndCountAll({
+//         where,
+//         attributes: [
+//             "customerId",
+//             "customerCode",
+//             "firstName",
+//             "lastName",
+//             "email",
+//             "phoneNumber",
+//             "intendedAccountType",
+//             "status",
+//             "createdAt",
+//         ],
+//         order: [["createdAt", "DESC"]],
+//         limit: parsedLimit,
+//         offset,
+//     });
+//     // 2. Compute Accurate Stats across all matching rows
+//     const now = new Date();
+//     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+//     const statsResult = await db.Customer.findOne({
+//         where, // Applies current search/date/status filters to stats
+//         attributes: [
+//             [Sequelize.fn("COUNT", Sequelize.col("customerId")), "totalEntries"],
+//             [
+//                 Sequelize.fn(
+//                     "COUNT",
+//                     Sequelize.literal("CASE WHEN LOWER(status) = 'active' THEN 1 END")
+//                 ),
+//                 "activeCount",
+//             ],
+//             [
+//                 Sequelize.fn(
+//                     "COUNT",
+//                     Sequelize.literal("CASE WHEN LOWER(status) = 'suspended' THEN 1 END")
+//                 ),
+//                 "frozenCount",
+//             ],
+//             [
+//                 Sequelize.fn(
+//                     "COUNT",
+//                     Sequelize.literal(`CASE WHEN "createdAt" >= '${startOfMonth.toISOString()}' THEN 1 END`)
+//                 ),
+//                 "newThisMonthCount",
+//             ],
+//         ],
+//         raw: true,
+//     });
+
+//     return {
+//         customers: rows,
+//         totalCount: count,
+//         stats: {
+//             totalEntries: parseInt(statsResult?.totalEntries || 0, 10),
+//             activeCount: parseInt(statsResult?.activeCount || 0, 10),
+//             frozenCount: parseInt(statsResult?.frozenCount || 0, 10),
+//             newThisMonthCount: parseInt(statsResult?.newThisMonthCount || 0, 10),
+//         },
+//     };
+// };
+
+
+
+export const getCustomers = async ({
+    page,
+    limit,
+    search,
+    status,
+    accountType,
+    startDate,
+    endDate,
+}) => {
+    const where = {};
+
+    if (status) {
+        // DB enum stores lowercase values ('active' | 'suspended' | 'pending') —
+        // normalize whatever case the frontend sends so the match actually hits.
+        where.status = Array.isArray(status)
+            ? { [Op.in]: status.map((s) => s.toLowerCase()) }
+            : status.toLowerCase();
     }
 
-    return await db.Customer.findAll({
-        where: whereClause,
+    if (accountType) {
+        where.intendedAccountType = accountType; // 'savings' | 'loan'
+    }
+
+    if (search) {
+        const searchTrimmed = search.trim();
+        where[Op.or] = [
+            { firstName: { [Op.like]: `%${searchTrimmed}%` } },
+            { lastName: { [Op.like]: `%${searchTrimmed}%` } },
+            { email: { [Op.like]: `%${searchTrimmed}%` } },
+            { phoneNumber: { [Op.like]: `%${searchTrimmed}%` } },
+            { customerCode: { [Op.like]: `%${searchTrimmed}%` } },
+        ];
+    }
+
+    if (startDate || endDate) {
+        where.createdAt = {};
+        if (startDate) where.createdAt[Op.gte] = new Date(startDate);
+        if (endDate) where.createdAt[Op.lte] = new Date(endDate);
+    }
+
+    const parsedPage = Math.max(1, parseInt(page, 10) || 1);
+    const parsedLimit = Math.max(1, parseInt(limit, 10) || 10);
+    const offset = (parsedPage - 1) * parsedLimit;
+
+    // Stats should reflect search/date filters (so the cards stay relevant
+    // to what the manager is looking at) but NEVER the status filter itself —
+    // status is what the cards break down BY. Locking stats to the same
+    // `where` as the list would make "Total Customers" collapse to whatever
+    // single status tab happens to be selected.
+    const { status: _omitStatus, ...statsWhere } = where;
+
+    const now = new Date();
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    const [{ rows, count }, totalEntries, activeCount, frozenCount, newThisMonthCount] =
+        await Promise.all([
+            db.Customer.findAndCountAll({
+                where,
+                attributes: [
+                    "customerId",
+                    "customerCode",
+                    "firstName",
+                    "lastName",
+                    "email",
+                    "phoneNumber",
+                    "intendedAccountType",
+                    "status",
+                    "createdAt",
+                ],
+                order: [["createdAt", "DESC"]],
+                limit: parsedLimit,
+                offset,
+            }),
+            db.Customer.count({ where: statsWhere }),
+            db.Customer.count({ where: { ...statsWhere, status: "active" } }),
+            db.Customer.count({ where: { ...statsWhere, status: "suspended" } }),
+            db.Customer.count({
+                where: { ...statsWhere, createdAt: { [Op.gte]: startOfMonth } },
+            }),
+        ]);
+
+    return {
+        customers: rows,
+        totalCount: count,
+        stats: {
+            totalEntries,
+            activeCount,
+            frozenCount,
+            newThisMonthCount,
+        },
+    };
+};
+
+// getRegistrationQueue — powers RegistrationQueue.jsx (pending customers only)
+export const getRegistrationQueue = async ({
+    page,
+    limit,
+    search,
+    accountType,
+    startDate,
+    endDate,
+}) => {
+    const where = { status: "pending" };
+
+    if (accountType) {
+        where.intendedAccountType = accountType; // 'savings' | 'loan'
+    }
+
+    if (search) {
+        const searchTrimmed = search.trim();
+        where[Op.or] = [
+            { firstName: { [Op.like]: `%${searchTrimmed}%` } },
+            { lastName: { [Op.like]: `%${searchTrimmed}%` } },
+            { email: { [Op.like]: `%${searchTrimmed}%` } },
+            { phoneNumber: { [Op.like]: `%${searchTrimmed}%` } },
+            { customerCode: { [Op.like]: `%${searchTrimmed}%` } },
+        ];
+    }
+
+    if (startDate || endDate) {
+        where.createdAt = {};
+        if (startDate) where.createdAt[Op.gte] = new Date(startDate);
+        if (endDate) where.createdAt[Op.lte] = new Date(endDate);
+    }
+
+    const parsedPage = Math.max(1, parseInt(page, 10) || 1);
+    const parsedLimit = Math.max(1, parseInt(limit, 10) || 10);
+    const offset = (parsedPage - 1) * parsedLimit;
+
+    const { rows, count } = await db.Customer.findAndCountAll({
+        where,
         attributes: [
             "customerId",
             "customerCode",
@@ -36,9 +254,12 @@ export const getCustomers = async (query) => {
             "createdAt",
         ],
         order: [["createdAt", "DESC"]],
+        limit: parsedLimit,
+        offset,
     });
-}
 
+    return { customers: rows, totalCount: count };
+};
 
 export const approveCustomerRegistration = async (customerId) => {
     const customer = await db.Customer.findByPk(customerId);

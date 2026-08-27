@@ -23,11 +23,13 @@ const MotionBox = motion(Box);
 const CustomerManagement = () => {
     const queue = useCustomerManagement();
 
+    console.log("queue:",queue)
+
     const cards = [
         {
             key: "total",
             title: "Total Customers",
-            value: queue.customers.length,
+            value: queue.totalEntries,
             icon: PeopleAltOutlined,
             iconBg: "#EDE7FF",
             iconColor: "#5B21B6",
@@ -35,9 +37,7 @@ const CustomerManagement = () => {
         {
             key: "active",
             title: "Active Customers",
-            value: queue.customers.filter(
-                (customer) => customer.status?.toLowerCase() === "active"
-            ).length,
+            value: queue.stats.activeCount,
             icon: PersonOutlineOutlined,
             iconBg: "#DCFCE7",
             iconColor: "#15803D",
@@ -45,10 +45,7 @@ const CustomerManagement = () => {
         {
             key: "frozen",
             title: "Frozen Customers",
-            value: queue.customers.filter(
-                (customer) => customer.status?.toLowerCase() === "suspended"
-            ).length,
-
+            value: queue.stats.frozenCount,
             icon: AcUnitOutlined,
             iconBg: "#FFEDD5",
             iconColor: "#EA580C",
@@ -56,15 +53,7 @@ const CustomerManagement = () => {
         {
             key: "new",
             title: "New This Month",
-            value: queue.customers.filter((customer) => {
-                if (!customer.createdAt && !customer.submittedOnRaw) return false;
-                const regDate = new Date(customer.createdAt || customer.submittedOnRaw);
-                const now = new Date();
-                return (
-                    regDate.getMonth() === now.getMonth() &&
-                    regDate.getFullYear() === now.getFullYear()
-                );
-            }).length,
+            value: queue.stats.newThisMonthCount,
             icon: PersonAddAltOutlined,
             iconBg: "#DBEAFE",
             iconColor: "#2563EB",
