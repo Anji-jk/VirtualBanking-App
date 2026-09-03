@@ -20,8 +20,8 @@ const MotionBox = motion(Box);
 const statusOptions = [
   { value: "All", label: "All Statuses" },
   { value: "Active", label: "Active" },
-  { value: "Restricted", label: "Restricted" },
-  { value: "Frozen", label: "Frozen" },
+  { value: "Suspended", label: "Suspended" },
+  { value: "Pending", label: "Pending" },
 ];
 
 const DATE_FILTER_OPTIONS = [

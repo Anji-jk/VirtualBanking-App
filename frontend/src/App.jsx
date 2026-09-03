@@ -49,7 +49,7 @@ function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
-              {/* <Route path="*" element={<NotFoundPage />} /> */}
+
             </Route>
 
             <Route path="/manager/login" element={
@@ -65,6 +65,7 @@ function App() {
               }
             >
               <Route index element={<ManagerDashboardPage />} />
+              <Route path="registration" element={<RegisterPage />} />
               <Route path="registration-queue" element={<RegistrationQueue />} />
               <Route path="account-loan-queue" element={<LoanRequestQueue />} />
               <Route path="customers" element={<CustomerManagement />} />

@@ -11,6 +11,8 @@ import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined'
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import HowToRegIcon from '@mui/icons-material/HowToReg';
+import QueueIcon from '@mui/icons-material/Queue';
 
 import styles from '@/components/layout/Navbar.module.css'
 
@@ -20,13 +22,14 @@ const COLLAPSED_WIDTH = 72;
 // Single source of truth for nav items — ManagerLayout's mobile drawer
 const NAV_ITEMS = [
     { label: 'Dashboard', path: '/manager', icon: <SpaceDashboardOutlinedIcon /> },
-    { label: 'Registration Queue', path: '/manager/registration-queue', icon: <HowToRegOutlinedIcon /> },
-    { label: 'Account & Loan Queue', path: '/manager/account-loan-queue', icon: <AccountBalanceOutlinedIcon /> },
-    { label: 'Closure Queue', path: '/manager/closure-queue', icon: <FolderOffOutlinedIcon /> },
+    { label: 'Registration', path: '/manager/registration', icon: <HowToRegIcon /> },
+    { label: 'Registration Queue', path: '/manager/registration-queue', icon: <QueueIcon /> },
+    // { label: 'Account & Loan Queue', path: '/manager/account-loan-queue', icon: <AccountBalanceOutlinedIcon /> },
+    // { label: 'Closure Queue', path: '/manager/closure-queue', icon: <FolderOffOutlinedIcon /> },
     { label: 'Customer Management', path: '/manager/customers', icon: <GroupsOutlinedIcon /> },
-    { label: 'Reports', path: '/manager/reports', icon: <AssessmentOutlinedIcon /> },
+    // { label: 'Reports', path: '/manager/reports', icon: <AssessmentOutlinedIcon /> },
     // Audit Logs deliberately omitted — no viewer built in this phase (Section 5.6)
-    { label: 'Settings', path: '/manager/settings', icon: <SettingsOutlinedIcon /> },
+    // { label: 'Settings', path: '/manager/settings', icon: <SettingsOutlinedIcon /> },
 
 ];
 
@@ -39,10 +42,14 @@ const Sidebar = ({ collapsed, onToggle, onLogout }) => {
             sx={{
                 width: collapsed ? COLLAPSED_WIDTH : EXPANDED_WIDTH,
                 flexShrink: 0,
+                // minHeight: '100vh',
                 mb: 0,
                 '& .MuiDrawer-paper': {
                     width: collapsed ? COLLAPSED_WIDTH : EXPANDED_WIDTH,
                     boxSizing: 'border-box',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    height: '100%',
                     backdropFilter: 'blur(20px)',
                     boxShadow: "0 8px 32px rgba(0,0,0,0.15)",
                     color: 'rgba(255,255,255,0.85)',
@@ -147,7 +154,15 @@ const Sidebar = ({ collapsed, onToggle, onLogout }) => {
             </Box>
 
 
-            <Box sx={{ background: 'linear-gradient(180deg, #23105D 0%,#2A136B 40%,#24105C 100%)' }}>
+            <Box
+                sx={{
+                    flex: 1,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    minHeight: 0,
+                    background: 'linear-gradient(180deg, #23105D 0%,#2A136B 40%,#24105C 100%)',
+                }}
+            >
 
                 <List
                     sx={{
@@ -225,14 +240,14 @@ const Sidebar = ({ collapsed, onToggle, onLogout }) => {
                     }}
                 />
 
-                <List sx={{ px: 1.5, py: 2 }}>
+                <List sx={{ px: 1.5, py: 2, mt: 'auto' }}>
                     <Tooltip
                         title={collapsed ? "Logout" : ""}
                         placement="right"
                     >
                         <ListItemButton
                             onClick={onLogout}
-                            sx={{
+                            sx={{   
                                 borderRadius: 3,
 
                                 justifyContent: collapsed
@@ -263,49 +278,6 @@ const Sidebar = ({ collapsed, onToggle, onLogout }) => {
                         </ListItemButton>
                     </Tooltip>
                 </List>
-
-                {/* Nav items */}
-                {/* <List sx={{ px: 2, flexGrow: 1 }}>
-                    {NAV_ITEMS.map((item) => {
-                        const isActive = location.pathname === item.path;
-                        return (
-                            <ListItemButton
-                                key={item.path}
-                                component={NavLink}
-                                to={item.path}
-                                sx={{
-                                    borderRadius: '10px',
-                                    mb: 0.5,
-                                    color: isActive ? '#fff' : 'rgba(255,255,255,0.7)',
-                                    background: isActive ? 'rgba(255,255,255,0.15)' : 'transparent',
-                                    '&:hover': { background: 'rgba(255,255,255,0.1)' },
-                                }}
-                            >
-                                <ListItemIcon sx={{ color: 'inherit', minWidth: 40 }}>
-                                    {item.icon}
-                                </ListItemIcon>
-                                <ListItemText
-                                    primary={item.label}
-                                    slotProps={{ primary: { fontSize: '0.9rem', fontWeight: isActive ? 600 : 400 } }}
-                                />
-                            </ListItemButton>
-                        );
-                    })}
-                </List>
-
-               
-                <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
-                <List sx={{ px: 2, py: 2 }}>
-                    <ListItemButton
-                        onClick={onLogout}
-                        sx={{ borderRadius: '10px', color: 'rgba(255,255,255,0.7)', '&:hover': { background: 'rgba(255,255,255,0.1)' } }}
-                    >
-                        <ListItemIcon sx={{ color: 'inherit', minWidth: 40 }}>
-                            <LogoutOutlinedIcon />
-                        </ListItemIcon>
-                        <ListItemText primary="Logout" />
-                    </ListItemButton>
-                </List> */}
 
             </Box>
         </Drawer>

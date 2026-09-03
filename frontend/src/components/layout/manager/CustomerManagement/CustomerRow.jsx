@@ -26,7 +26,7 @@ const MotionTableRow = motion(TableRow);
 
 const statusColorMap = {
     active: "#22C55E",
-    restricted: "#F59E0B",
+    pending: "#F59E0B",
     suspended: "#EF4444",
 };
 
@@ -116,24 +116,7 @@ const CustomerRow = ({ customer, onViewCustomer, onFreezeCustomer }) => {
                     </Typography>
                 </TableCell>
 
-                {/* <TableCell className={styles.cell}>
-          <Stack direction="row" spacing={1} className={styles.chips}>
-            <Chip
-              variant="outlined"
-              size="small"
-              icon={<SavingsOutlined sx={{ fontSize: 14 }} />}
-            //   label={`Savings: ${customer.accounts?.savings ?? 0}`}
-              className={`${styles.chip} ${styles.chipSavings}`}
-            />
-            <Chip
-              variant="outlined"
-              size="small"
-              icon={<AccountBalanceOutlined sx={{ fontSize: 14 }} />}
-            //   label={`Loan: ${customer.accounts?.loan ?? 0}`}
-              className={`${styles.chip} ${styles.chipLoan}`}
-            />
-          </Stack>
-        </TableCell> */}
+
 
                 <TableCell className={styles.cell}>
                     <Typography component="span" className={styles.date}>
