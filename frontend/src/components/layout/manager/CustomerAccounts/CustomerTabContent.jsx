@@ -14,8 +14,8 @@ import {
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import AccountsTable from "./tables/AccountsTable";
-import TransactionsTable from "./tables/TransactionsTable";
+import AccountsTable from "./Tables/AccountsTable";
+import TransactionsTable from "./Tables/TransactionsTable";
 
 const TAB_CONFIG = {
   1: { title: "Accounts Overview", searchKeys: ["accountNumber", "accountType", "branch"] },
